@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fumigaciones MB – Control de Plagas La Plata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C800;
+    --yellow-dark: #c9a200;
+    --teal: #0d3d3a;
+    --teal-deep: #071f1e;
+    --dark: #0a1a19;
+    --card: #112221;
+    --white: #f8f5ee;
+    --muted: #7a9e9c;
+    --border: rgba(245,200,0,0.2);
+    --green-wa: #25D366;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── PATTERN BG ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(245,200,0,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(7,31,30,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(248,245,238,0.65);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--teal-deep);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--yellow-dark); }
+
+  /* ─── HERO ─── */
+  header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px 80px;
+    z-index: 1;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,200,0,0.08) 0%, transparent 70%);
+    top: -100px; right: -200px;
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,61,58,0.5) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    pointer-events: none;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-badge {
+    background: var(--yellow);
+    color: var(--teal-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+  .hero-eyebrow-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    max-width: 800px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 .accent { color: var(--yellow); }
+  h1 .block { display: block; }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(248,245,238,0.65);
+    max-width: 500px;
+    margin-top: 28px;
+    line-height: 1.75;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--yellow);
+    color: var(--teal-deep);
+    padding: 16px 36px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid rgba(248,245,238,0.2);
+    color: var(--white);
+    padding: 16px 36px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-trust {
+    display: flex;
+    gap: 36px;
+    margin-top: 64px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .trust-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTION ─── */
+  section { position: relative; z-index: 1; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  /* ─── PLAGAS ─── */
+  .plagas {
+    padding: 100px 48px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+  }
+  .plagas-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 60px;
+  }
+  .plagas-header p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    align-self: end;
+  }
+  .plagas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .plaga-card {
+    background: var(--dark);
+    border: 1px solid rgba(245,200,0,0.1);
+    padding: 28px 24px;
+    border-radius: 8px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .plaga-card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+  .plaga-emoji { font-size: 2.5rem; display: block; margin-bottom: 14px; }
+  .plaga-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .plaga-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── URGENCIA / BANNER ─── */
+  .urgencia-banner {
+    background: var(--yellow);
+    padding: 36px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .urgencia-banner::before {
+    content: '24HS';
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14rem;
+    font-weight: 700;
+    color: rgba(0,0,0,0.05);
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .urgencia-text h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal-deep);
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .urgencia-text p { font-size: 1rem; color: rgba(7,31,30,0.7); margin-top: 6px; }
+  .urgencia-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal-deep);
+    color: var(--yellow);
+    padding: 16px 32px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+  }
+  .urgencia-btn:hover { background: #041210; }
+
+  /* ─── PROCESO ─── */
+  .proceso {
+    padding: 100px 48px;
+  }
+  .proceso-header { margin-bottom: 60px; }
+  .proceso-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .proceso-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+    z-index: 0;
+  }
+  .step {
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--teal-deep);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .step h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── POR QUÉ ─── */
+  .why {
+    padding: 100px 48px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+  }
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .why-features { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .feature-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--dark);
+    border: 1px solid rgba(245,200,0,0.08);
+    transition: border-color 0.3s;
+  }
+  .feature-row:hover { border-color: rgba(245,200,0,0.3); }
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: rgba(245,200,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .feature-row h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .feature-row p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  .why-visual-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+  }
+  .cert-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .cert-card h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+  .cert-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .cert-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'MB';
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(12rem, 30vw, 28rem);
+    font-weight: 700;
+    color: rgba(245,200,0,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+  .cta-section .section-label { margin-bottom: 20px; }
+  .cta-section h2 { margin-bottom: 18px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .cta-section > p { color: var(--muted); font-size: 1rem; max-width: 440px; margin: 0 auto 40px; line-height: 1.7; }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--green-wa);
+    color: #fff;
+    padding: 18px 48px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 0 40px rgba(37,211,102,0.2);
+  }
+  .whatsapp-btn:hover { background: #1da851; transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .footer-logo span { color: var(--yellow); }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  .footer-note {
+    font-size: 0.72rem;
+    color: rgba(122,158,156,0.4);
+    text-align: center;
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    margin-top: 8px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    header { padding: 100px 24px 60px; }
+    .plagas, .proceso, .why, .cta-section { padding: 60px 24px; }
+    .plagas-header { grid-template-columns: 1fr; gap: 20px; }
+    .proceso-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .proceso-steps::before { display: none; }
+    .why-inner { grid-template-columns: 1fr; gap: 40px; }
+    .urgencia-banner { padding: 32px 24px; }
+    footer { padding: 24px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Fumigaciones <span>MB</span></div>
+  <div class="nav-links">
+    <a href="#plagas">Servicios</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="https://wa.me/5492216417683" class="nav-cta">Consultar ahora</a>
+</nav>
+
+<header>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-eyebrow">
+    <span class="hero-badge">Abierto 24 hs</span>
+    <span class="hero-eyebrow-text">La Plata y alrededores</span>
+  </div>
+
+  <h1>
+    <span class="block">Eliminamos</span>
+    <span class="block accent">cualquier</span>
+    <span class="block">plaga.</span>
+  </h1>
+
+  <p class="hero-sub">Control profesional de plagas y roedores. Personal certificado y capacitado. Tratamiento efectivo y seguro para tu hogar o negocio.</p>
+
+  <div class="hero-actions">
+    <a href="https://wa.me/5492216417683" class="btn-primary">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Pedir presupuesto
+    </a>
+    <a href="#plagas" class="btn-outline">Ver servicios</a>
+  </div>
+
+  <div class="hero-trust">
+    <div class="trust-item"><span class="trust-dot"></span>Personal certificado</div>
+    <div class="trust-item"><span class="trust-dot"></span>Productos habilitados</div>
+    <div class="trust-item"><span class="trust-dot"></span>Atención inmediata</div>
+    <div class="trust-item"><span class="trust-dot"></span>Garantía de resultado</div>
+  </div>
+</header>
+
+<!-- PLAGAS -->
+<section class="plagas" id="plagas">
+  <div class="plagas-header">
+    <div>
+      <div class="section-label">Nuestros servicios</div>
+      <h2>Controlamos todo tipo de plaga</h2>
+    </div>
+    <p>Contamos con el tratamiento adecuado para cada situación. No importa el tamaño del problema, lo resolvemos.</p>
+  </div>
+  <div class="plagas-grid">
+    <div class="plaga-card">
+      <span class="plaga-emoji">🪲</span>
+      <h3>Fumigación general</h3>
+      <p>Tratamiento integral para insectos rastreros y voladores.</p>
+    </div>
+    <div class="plaga-card">
+      <span class="plaga-emoji">🐀</span>
+      <h3>Desratización</h3>
+      <p>Eliminación de roedores en techos, pisos y exteriores.</p>
+    </div>
+    <div class="plaga-card">
+      <span class="plaga-emoji">🪳</span>
+      <h3>Cucarachas</h3>
+      <p>Americanas y alemanas. Tratamiento específico por especie.</p>
+    </div>
+    <div class="plaga-card">
+      <span class="plaga-emoji">🐜</span>
+      <h3>Hormigas interior</h3>
+      <p>Control dentro de la casa, por ambiente y foco de ingreso.</p>
+    </div>
+    <div class="plaga-card">
+      <span class="plaga-emoji">🌿</span>
+      <h3>Hormigas exterior</h3>
+      <p>Tratamiento perimetral de jardines, patios y superficies.</p>
+    </div>
+    <div class="plaga-card">
+      <span class="plaga-emoji">🐝</span>
+      <h3>Otros insectos</h3>
+      <p>Avispas, mosquitos, garrapatas y más. Consultanos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER URGENCIA -->
+<div class="urgencia-banner">
+  <div class="urgencia-text">
+    <h3>¿Tenés una emergencia?<br>Respondemos al instante.</h3>
+    <p>Atención los 365 días del año, las 24 horas.</p>
+  </div>
+  <a href="https://wa.me/5492216417683" class="urgencia-btn">
+    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Llamar ahora
+  </a>
+</div>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="proceso-header">
+    <div class="section-label">Cómo trabajamos</div>
+    <h2>Simple y efectivo</h2>
+  </div>
+  <div class="proceso-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Consultá</h4>
+      <p>Escribinos por WhatsApp describiendo el problema y la dirección.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Presupuesto</h4>
+      <p>Te cotizamos al instante sin compromiso.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Visita</h4>
+      <p>Vamos a tu domicilio y realizamos el tratamiento adecuado.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Garantía</h4>
+      <p>Seguimiento post-tratamiento para asegurar el resultado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">¿Por qué elegirnos?</div>
+      <h2>Profesionales certificados en La Plata</h2>
+      <div class="why-features">
+        <div class="feature-row">
+          <div class="feature-icon">🎓</div>
+          <div>
+            <h4>Personal certificado</h4>
+            <p>Todo nuestro equipo cuenta con capacitación y certificaciones vigentes para el uso de productos fitosanitarios.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">🧪</div>
+          <div>
+            <h4>Productos habilitados</h4>
+            <p>Usamos únicamente productos aprobados y seguros para personas, mascotas y el medio ambiente.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-icon">⏱️</div>
+          <div>
+            <h4>Respuesta rápida</h4>
+            <p>Atendemos consultas y coordinamos visitas el mismo día. Sabemos que las plagas no esperan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual-side">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <h4>Certificados y habilitados</h4>
+        <p>Operamos bajo las normativas vigentes de control de plagas en la Provincia de Buenos Aires.</p>
+      </div>
+      <div class="cert-row">
+        <div class="cert-card">
+          <div class="cert-icon">🏠</div>
+          <h4>Hogares</h4>
+          <p>Tratamientos seguros para tu familia.</p>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🏢</div>
+          <h4>Comercios</h4>
+          <p>Soluciones para negocios y locales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contacto">
+  <div class="section-label">Contacto directo</div>
+  <h2>Sacate el problema de encima hoy</h2>
+  <p>Escribinos al WhatsApp y te respondemos en minutos. Sin formularios, sin esperas.</p>
+  <a href="https://wa.me/5492216417683" class="whatsapp-btn">
+    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Escribir por WhatsApp
+  </a>
+</section>
+
+<footer>
+  <div class="footer-logo">Fumigaciones <span>MB</span></div>
+  <p>La Plata, Buenos Aires · +54 9 2216 41-7683</p>
+  <p>Abierto 24 hs · 365 días</p>
+  <div class="footer-note">Demo web creada por SCDEV · scdev.com.ar</div>
+</footer>
+
+</body>
+</html>
